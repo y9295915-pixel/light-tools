@@ -4,7 +4,7 @@
 
 ## 开始使用
 
-- **只想使用**　从 Releases 下载单文件版 `轻工具.html`，用新版 Edge 或 Chrome 打开。若还没有发布版本，可直接使用源码版。
+- **只想使用**　[下载离线版 light-tools.html](https://github.com/y9295915-pixel/light-tools/releases/latest/download/light-tools.html)，用新版 Edge 或 Chrome 打开。它与从源码构建的 `轻工具.html` 内容相同。
 - **使用源码**　下载并解压整个仓库，双击 `index.html`。请保留同目录的脚本、样式和插图。
 
 按 `/` 搜索「CSV 透视」「矩阵乘法」或「字幕」，打开工具后点「填入示例」试算。常用工具可以收藏。
