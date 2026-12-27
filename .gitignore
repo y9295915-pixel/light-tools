@@ -1,0 +1,16 @@
+/轻工具.html
+/dist/
+__pycache__/
+*.py[cod]
+.venv/
+node_modules/
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.log
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
