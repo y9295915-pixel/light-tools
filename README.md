@@ -5,9 +5,20 @@
 ## 开始使用
 
 - **只想使用**　[下载离线版 light-tools.html](https://github.com/y9295915-pixel/light-tools/releases/latest/download/light-tools.html)，用新版 Edge 或 Chrome 打开。它与从源码构建的 `轻工具.html` 内容相同。
-- **使用源码**　下载并解压整个仓库，双击 `index.html`。请保留同目录的脚本、样式和插图。
+- **使用源码**　下载并解压整个仓库，双击 `index.html`。请保留旁边的 `源码/` 文件夹。
 
 按 `/` 搜索「CSV 透视」「矩阵乘法」或「字幕」，打开工具后点「填入示例」试算。常用工具可以收藏。
+
+## 文件放在哪里
+
+| 想做什么 | 打开哪里 |
+| --- | --- |
+| 直接使用 | 双击根目录的 `轻工具.html`，可单独复制 |
+| 查看或修改工具 | [源码](源码/) 按功能分组，在 `index.html` 中查看加载顺序 |
+| 修改页面、样式和插图 | [界面与公共函数](源码/界面与公共函数/) |
+| 生成离线版 | [构建](构建/) |
+| 检查功能和界面 | [测试](测试/) |
+| 查找本地发布附件和校验值 | `dist/`，保留发布时的版本，不随构建更新 |
 
 ## 数据与使用边界
 
@@ -20,8 +31,8 @@
 在项目根目录运行，以下命令已在 Node.js 24 和 Python 3.11 下验证。构建和基础测试无需安装第三方包。
 
 ```sh
-node test.cjs
-python build.py
+node 测试/test.cjs
+python 构建/build.py
 ```
 
 构建会覆盖根目录的 `轻工具.html`，其中包含脚本、样式、插图和许可证。请直接修改源码，生成文件不提交到 Git。
@@ -30,8 +41,8 @@ python build.py
 
 ```sh
 python -m pip install playwright Pillow
-python check.py index.html
-python check.py 轻工具.html
+python 测试/check.py index.html
+python 测试/check.py 轻工具.html
 ```
 
 界面测试逐个打开工具，耗时较长。GitHub Actions 只运行基础测试、构建和单文件资源检查。
@@ -40,9 +51,9 @@ python check.py 轻工具.html
 
 报告问题时请附工具名称、浏览器版本、脱敏后的最小输入、预期结果和实际结果。安全问题请参阅 [安全报告说明](SECURITY.md)。
 
-1. 在对应的功能脚本里添加工具，使用唯一的 `id` 和名称，提供说明、有效示例和输入校验。分类与界面逻辑见 `app.js`。
-2. 新脚本按现有格式用 `<script src="文件名.js"></script>` 在 `index.html` 的 `app.js` 之前引入。使用英文字母、数字、下划线或连字符命名。
-3. 在 `test.cjs` 加入已知结果和边界用例。工具数量变化时同步更新这里、`test.cjs` 和 `check.py` 的总数。
+1. 在对应的功能脚本里添加工具，使用唯一的 `id` 和名称，提供说明、有效示例和输入校验。分类与界面逻辑见 `源码/界面与公共函数/app.js`。
+2. 新脚本按现有格式用 `<script src="源码/分类名/文件名.js"></script>` 在 `index.html` 的 `app.js` 之前引入。使用英文字母、数字、下划线或连字符命名。
+3. 在 `测试/test.cjs` 加入已知结果和边界用例。工具数量变化时同步更新这里、`测试/test.cjs` 和 `测试/check.py` 的总数。
 4. 运行测试和构建。提交时说明公式来源、适用条件和测试结果。仅提交有权按本项目许可证分发的代码与素材。
 
 ## 许可

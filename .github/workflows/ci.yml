@@ -12,8 +12,8 @@ jobs:
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
           node-version: 24
-      - run: node test.cjs
-      - run: python3 build.py
+      - run: node 测试/test.cjs
+      - run: python3 构建/build.py
       - name: Verify offline bundle
         run: |
           grep -Fq 'MIT License' 轻工具.html

@@ -8,7 +8,7 @@
  *   定员、载客 人；客流 人次 或 人/h；周转量 人·km；比例 %。
  * 候车按“均匀发车、乘客随机到达”估算：平均候车 = 间隔 / 2。
  *
- * 自测：node test.cjs
+ * 自测：node 测试/test.cjs
  */
 (function () {
   'use strict';

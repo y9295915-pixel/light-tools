@@ -802,8 +802,8 @@
     }
     if(fs.existsSync('index.html')){
       global.tools=[]
-      for(const [,src] of fs.readFileSync('index.html','utf8').matchAll(/src="([\w-]+\.js)"/g)){
-        if(src!=='app.js'&&src!=='configs.js')vm.runInThisContext(fs.readFileSync(src,'utf8'),{filename:src})
+      for(const [,src] of fs.readFileSync('index.html','utf8').matchAll(/src="([^"]+\.js)"/g)){
+        if(!src.endsWith('/app.js')&&!src.endsWith('/configs.js'))vm.runInThisContext(fs.readFileSync(src,'utf8'),{filename:src})
       }
       const existing=new Set(global.tools.map(t=>t.id+'|'+t.name))
       for(const t of all)ok(!existing.has(t.id+'|'+t.name),'与现有工具重复：'+t.id)

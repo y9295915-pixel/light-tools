@@ -1,8 +1,8 @@
 const assert = require('node:assert/strict')
 const fs = require('node:fs'),vm=require('node:vm')
 global.tools=[]
-for(const [,src] of fs.readFileSync('index.html','utf8').matchAll(/src="([\w-]+\.js)"/g)){
-  if(src!=='app.js')vm.runInThisContext(fs.readFileSync(src,'utf8'),{filename:src})
+for(const [,src] of fs.readFileSync('index.html','utf8').matchAll(/<script src="([^"]+\.js)"/g)){
+  if(!src.endsWith('/app.js'))vm.runInThisContext(fs.readFileSync(src,'utf8'),{filename:src})
 }
 const byId=Object.fromEntries(tools.map(t=>[t.id,t]))
 assert.equal(Object.keys(byId).length,tools.length)

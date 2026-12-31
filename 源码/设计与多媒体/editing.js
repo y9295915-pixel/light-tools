@@ -13,7 +13,7 @@
  * （1 MB = 1000 KB，1 Mbps = 1000 kbps，1 GB = 1000 MB）；偏移 ms；时钟偏差 ppm；
  * 代理缩放与淡入淡出占比用 %；像素尺寸 px。
  *
- * 自测：node test.cjs
+ * 自测：node 测试/test.cjs
  */
 (function () {
   'use strict';

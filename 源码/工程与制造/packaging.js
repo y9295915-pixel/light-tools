@@ -7,7 +7,7 @@
   if (isMain) {
     root.add = (id, cat, name, desc, sample, actions) => (root.tools = root.tools || []).push({ id, cat, name, desc, sample, actions });
     if (typeof root.calc !== 'function')
-      require('node:vm').runInThisContext(require('node:fs').readFileSync(require('node:path').join(__dirname, 'calc.js'), 'utf8'));
+      require('node:vm').runInThisContext(require('node:fs').readFileSync(require('node:path').join(__dirname, '../界面与公共函数/calc.js'), 'utf8'));
   }
 
   const fmt = n => String(+n.toPrecision(10));
